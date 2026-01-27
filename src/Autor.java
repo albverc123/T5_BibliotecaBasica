@@ -47,6 +47,11 @@ public class Autor {
         return Objects.equals(nombre, autor.nombre) && Objects.equals(nacionalidad, autor.nacionalidad);
     }
 
+    @Override
+    public int hashCode() {
+        return Objects.hash(nombre, nacionalidad);
+    }
+
     // ---------------------------------
 
     // -------- TOSTRING ----------

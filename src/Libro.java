@@ -99,13 +99,7 @@ public class Libro {
     // --- toString ---
     @Override
     public String toString() {
-        return "Libro{" +
-                "titulo --> '" + titulo + '\'' +
-                ", autor --> '" + autor + '\'' +
-                ", numPaginas --> " + numPaginas +
-                ", valoracion --> " + valoracion +
-                ", isbn --> " + isbn +
-                '}';
+        return "- " + titulo + " (ISBN: " + isbn + ") - " + autor + ". " + numPaginas + " págs. con valoración " + valoracion;
     }
 
     // ------------------------------

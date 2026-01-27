@@ -62,10 +62,12 @@ public class Main {
 //        System.out.println(casera.add(libro2)); // no lo puede meter porque tiene el mismo isbn
 //
 //
+         // CRUD - Create , Read , Update , Delete -- hay que saber hacer todas
+
         Scanner sc = new Scanner(System.in);
         char opcion;
         ArrayList<Libro> biblioteca = new ArrayList<>();
-        ArrayList<Autor> autores = new ArrayList<>();
+        HashSet<Autor> autores = new HashSet<>();
 
         do {
             System.out.println(" --- Menú Biblioteca--- \n" +
@@ -186,7 +188,7 @@ public class Main {
     }
 
 
-    private static void anyadirLibro(ArrayList<Libro> biblioteca, Scanner sc, ArrayList<Autor> autores) {
+    private static void anyadirLibro(ArrayList<Libro> biblioteca, Scanner sc, HashSet<Autor> autores) {
         System.out.println("--- Añadir libro ---");
         System.out.println("Dime el nombre: ");
         String titulo = sc.nextLine();
@@ -195,7 +197,7 @@ public class Main {
         String nombreAutor = sc.nextLine();
         System.out.println("Dime el nombre del autor: ");
         String nacionAutor = sc.nextLine();
-        Autor autorLib = crearAutor(nombreAutor, nacionAutor, biblioteca);
+        Autor autorLib = crearAutor(nombreAutor, nacionAutor, autores);
         autores.add(autorLib);
 
         System.out.println("Dime el numero de paginas: ");
@@ -210,13 +212,14 @@ public class Main {
         biblioteca.add(libro);
     }
 
-    private static Autor crearAutor(String nombreAutor, String nacionAutor, ArrayList<Libro> biblioteca) {
+
+    private static Autor crearAutor(String nombreAutor, String nacionAutor, HashSet<Autor> autores) {
         boolean existeAutor = false;
         Autor autorLib = null;
-        for (Libro libro : biblioteca) {
-            if (libro.getAutor().getNombre().equals(nombreAutor) && libro.getAutor().getNacionalidad().equals(nacionAutor)) {
+        for (Autor autor : autores) {
+            if (autor.getNombre().equals(nombreAutor) && autor.getNacionalidad().equals(nacionAutor)) {
                 existeAutor = true;
-                autorLib = libro.getAutor();
+                autorLib = autor;
             }
         }
         if (!existeAutor) {
