@@ -3,67 +3,10 @@ import java.util.HashSet;
 import java.util.Iterator;
 import java.util.Scanner;
 
-// ===========================
-// ===== MIRAR PARA EXAM =====
-// ===========================
 
 public class Main {
     public static void main(String[] args) {
-
-//
-//        // --- ATRIBUTOS PÚBLICOS ---
-//
-//       /*
-//       Libro libro0 = new Libro();
-//       libro0.titulo("Quijote");
-//       libro0.autor("Cervantes");
-//       libro0.numPaginas(500);
-//       libro0.valoracion(9);
-//       */
-//
-//
-//        // --- ATRIBUTOS PRIVADOS ---
-//
-//       /*
-//       Libro libro0 = new Libro();
-//       libro0.setTitulo("Quijote");
-//       libro0.setAutor("Cervantes");
-//       libro0.setNumPaginas(900);
-//       libro0.setValoracion(9);
-//       */
-//
-//
-//        // --- CONDUCTORES ---
-//
-//        Libro libro1 = new Libro("Quijote", "Cervantes", 500, 9, 11);
-//        Libro libro2 = new Libro("Cervantes", "Quijote", 300, 7, 11);
-//
-//        libro1.mostrarInfo();
-//        if (libro1.equals(libro2)) {
-//            System.out.println("Son iguales");
-//        }else {
-//            System.out.println("No son iguales");
-//        }
-//        System.out.println();
-//
-//        ArrayList<Libro> biblioteca = new ArrayList<>(); // el ArrayList mira el equals para comparar
-//        biblioteca.add(libro1);
-//        // biblioteca.add(libro2);
-//
-//        for (Libro lib : biblioteca) {
-//            System.out.println(lib);
-//        }
-//
-//        System.out.println();
-//        System.out.println(biblioteca.contains(libro2)); // aunque el libro2 no esta en la biblioteca el isbn SI que esta en la biblioteca, libro1
-//
-//        HashSet<Libro> casera = new HashSet<>(); // el HashSet mira el hasCode para saber si estan repetidos
-//        System.out.println((casera.add(libro1)));
-//        System.out.println(casera.add(libro2)); // no lo puede meter porque tiene el mismo isbn
-//
-//
          // CRUD - Create , Read , Update , Delete -- hay que saber hacer todas
-
         Scanner sc = new Scanner(System.in);
         char opcion;
         ArrayList<Libro> biblioteca = new ArrayList<>();
@@ -122,30 +65,10 @@ public class Main {
 
     private static void buscarLibro(ArrayList<Libro> biblioteca, Scanner sc) {
         System.out.println("--- Buscar libro ---");
-        System.out.println("1 - para buscar isbn con contains\n" +
-                "2 - para buscar isbn con iterator\n" +
-                "3 - buscar por autor\n");
+        System.out.println("1 - para buscar isbn\n" +
+                "2 - buscar por autor\n");
         int opcion1 = sc.nextInt();
         if (opcion1 == 1) {
-            System.out.println("Dime el ISBN: ");
-            int isbn = sc.nextInt();
-            // opcion con contains, si solo se quiere sabe rque existe sirve esta opcion pero si se quiere mostrar su infor NO SIRVE esta opcion
-            System.out.println("Dime el nombre del autor:");
-            String nombreAutor = sc.nextLine();
-            System.out.println("Dime la nacionalidad del autor:");
-            String nacienAutor = sc.nextLine();
-            Autor autorLib = new Autor(nombreAutor, nacienAutor);
-            Libro buscar = new Libro("",autorLib,0,0,isbn);
-            if (biblioteca.contains(buscar)) {
-                System.out.println("Encontrado el libro");
-            }
-            // Otra opcion con for-each
-            for (Libro libro : biblioteca) {
-                if (libro.getIsbn() == isbn) {
-                    System.out.println("Encontrado " + libro);
-                }
-            }
-        } else if (opcion1 == 2) {
             System.out.println("Dime el ISBN: ");
             int isbn = sc.nextInt();
             Iterator<Libro> it = biblioteca.iterator();
@@ -216,6 +139,7 @@ public class Main {
     private static Autor crearAutor(String nombreAutor, String nacionAutor, HashSet<Autor> autores) {
         boolean existeAutor = false;
         Autor autorLib = null;
+        String estilo = "literatura";
         for (Autor autor : autores) {
             if (autor.getNombre().equals(nombreAutor) && autor.getNacionalidad().equals(nacionAutor)) {
                 existeAutor = true;
@@ -223,7 +147,7 @@ public class Main {
             }
         }
         if (!existeAutor) {
-            autorLib = new Autor(nombreAutor, nacionAutor);
+            autorLib = new Autor(nombreAutor, nacionAutor, estilo);
         }
         return autorLib;
     }
